@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { IconMail, IconPhone } from "@tabler/icons-react";
-import GronxLogo from "@/components/Common/Brand/GronxLogo";
 import { NAV_LINKS, SITE_INFO, SIX_WAYS_SERVICES } from "@/data/gronxData";
 
 export default function Footer() {
@@ -9,8 +9,20 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand Column */}
-          <div className="space-y-4">
-            <GronxLogo />
+          <div className="space-y-4 flex flex-col items-center text-center lg:items-start lg:text-left">
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center lg:justify-start focus:outline-none"
+            >
+              <Image
+                src="/images/logo03.png"
+                alt="GRONX Healthcare Business Development"
+                width={320}
+                height={100}
+                unoptimized
+                className="h-24 sm:h-28 w-auto object-contain rounded-md"
+              />
+            </Link>
             <p className="text-sm text-slate-600 leading-relaxed">
               &ldquo;{SITE_INFO.tagline}&rdquo; — Helping pharma &amp; healthcare
               companies fix what&apos;s holding back sales and sustain long-term

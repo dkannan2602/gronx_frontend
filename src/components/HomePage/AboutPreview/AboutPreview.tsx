@@ -21,9 +21,9 @@ const PILLAR_ICONS: Record<
 
 export default function AboutPreview() {
   return (
-    <section className="bg-white py-16 sm:py-24">
+    <section className="bg-white py-12 sm:py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
           {/* Left Column: About Us */}
           <div className="lg:col-span-5 space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-teal-800">
@@ -56,7 +56,7 @@ export default function AboutPreview() {
             <div className="pt-1">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-teal-800 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-teal-800 transition-colors"
               >
                 Meet the people behind the work
                 <IconChevronRight className="w-4 h-4 text-amber-300" stroke={2.5} />
@@ -66,7 +66,7 @@ export default function AboutPreview() {
 
           {/* Right Column: The People Behind The Work */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-teal-50/50 border border-teal-100 p-6 sm:p-8 space-y-6">
+            <div className="rounded-2xl sm:rounded-3xl bg-teal-50/50 border border-teal-100 p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-teal-200/60 pb-4">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-amber-600">
@@ -90,7 +90,7 @@ export default function AboutPreview() {
                       className="group rounded-2xl bg-white border border-teal-100 p-6 shadow-xs hover:shadow-md hover:border-teal-300 transition-all flex flex-col justify-between"
                     >
                       <div>
-                        <div className="flex items-start justify-between gap-3 mb-4">
+                        <div className="flex items-start justify-between gap-2.5 flex-wrap mb-4">
                           <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 group-hover:bg-teal-700 group-hover:text-white group-hover:border-teal-700 transition-colors shrink-0">
                             <Icon className="w-5 h-5" stroke={1.9} />
                           </div>

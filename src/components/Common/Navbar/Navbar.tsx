@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IconMenu2, IconX } from "@tabler/icons-react";
-import GronxLogo from "@/components/Common/Brand/GronxLogo";
 import { NAV_LINKS } from "@/data/gronxData";
 
 export default function Navbar() {
@@ -14,8 +14,18 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-teal-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          <GronxLogo />
+        <div className="flex items-center justify-between h-20 sm:h-24">
+          <Link href="/" className="inline-flex items-center focus:outline-none">
+            <Image
+              src="/images/logo.png"
+              alt="GRONX Healthcare Business Development"
+              width={320}
+              height={100}
+              priority
+              unoptimized
+              className="h-16 sm:h-[72px] w-auto object-contain"
+            />
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8" aria-label="Primary">

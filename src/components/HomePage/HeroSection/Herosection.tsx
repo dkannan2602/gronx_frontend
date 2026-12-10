@@ -16,22 +16,22 @@ export default function HeroSection() {
         className="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-amber-50/70 blur-3xl"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,60fr)_minmax(0,40fr)] gap-10 lg:gap-12 items-stretch">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,60fr)_minmax(0,40fr)] gap-8 sm:gap-10 lg:gap-12 items-stretch">
           {/* Left Executive Content (60%) */}
-          <div className="w-full space-y-6">
-            <div className="inline-flex items-center gap-2.5 rounded-full bg-teal-50 border border-teal-200 px-4 py-1.5">
-              <span className="w-2 h-2 rounded-full bg-amber-500" />
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-teal-800">
+          <div className="w-full space-y-5 sm:space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200 px-3.5 sm:px-4 py-1.5 max-w-full">
+              <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.16em] text-teal-800">
                 {SITE_INFO.subtitle}
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
               Strategic Growth for{" "}
               <span className="text-teal-800">Healthcare &amp; Pharma</span>{" "}
               Brands.
-              <span className="block mt-2 text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-800">
+              <span className="block mt-2 text-xl sm:text-3xl lg:text-4xl font-bold text-slate-800">
                 Built to{" "}
                 <span className="text-amber-600 underline decoration-amber-300 decoration-4 underline-offset-4">
                   Scale Sustainably.
@@ -64,28 +64,28 @@ export default function HeroSection() {
             </div>
 
             {/* Key Executive Metrics */}
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-teal-100">
-              <div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-5 sm:pt-6 border-t border-teal-100">
+              <div className="flex sm:block items-baseline justify-between gap-2">
                 <p className="text-2xl sm:text-3xl font-extrabold text-teal-800">
                   15–20<span className="text-amber-500">+</span>
                 </p>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                <p className="text-xs sm:text-sm text-slate-600 sm:mt-1 text-right sm:text-left">
                   Years Hands-On Pharma Experience
                 </p>
               </div>
-              <div>
+              <div className="flex sm:block items-baseline justify-between gap-2">
                 <p className="text-2xl sm:text-3xl font-extrabold text-teal-800">
                   Founder<span className="text-amber-500">-Led</span>
                 </p>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                <p className="text-xs sm:text-sm text-slate-600 sm:mt-1 text-right sm:text-left">
                   Direct Senior Accountability
                 </p>
               </div>
-              <div>
+              <div className="flex sm:block items-baseline justify-between gap-2">
                 <p className="text-2xl sm:text-3xl font-extrabold text-teal-800">
                   4<span className="text-amber-500">-Step</span>
                 </p>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                <p className="text-xs sm:text-sm text-slate-600 sm:mt-1 text-right sm:text-left">
                   Diagnose, Plan, Build &amp; Sustain
                 </p>
               </div>
@@ -95,7 +95,7 @@ export default function HeroSection() {
           {/* Right Professional Visual (40%) */}
           <div className="w-full flex flex-col">
             <div className="flex-1 flex flex-col gap-4 h-full">
-              <div className="relative w-full flex-1 min-h-70 overflow-hidden rounded-3xl border border-teal-100 shadow-lg bg-teal-50/40 flex items-center justify-center">
+              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-70 overflow-hidden rounded-2xl sm:rounded-3xl border border-teal-100 shadow-lg bg-teal-50/40 flex items-center justify-center">
                 <Image
                   src="/images/hero-healthcare-v2.jpg"
                   alt="Healthcare and pharmaceutical executives reviewing commercial growth strategy"
