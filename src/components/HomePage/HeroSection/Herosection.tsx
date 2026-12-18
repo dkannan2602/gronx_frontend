@@ -78,7 +78,7 @@ export default function HeroSection() {
             <div className="flex-1 flex flex-col gap-4 h-full">
               <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-70 overflow-hidden rounded-2xl sm:rounded-3xl border border-teal-100 shadow-lg bg-teal-50/40 flex items-center justify-center">
                 <Image
-                  src="/images/hero-healthcare-v2.jpg"
+                  src="/images/hero-healthcare.jpg"
                   alt="Healthcare and pharmaceutical executives reviewing African commercial growth strategy"
                   width={1024}
                   height={1024}
