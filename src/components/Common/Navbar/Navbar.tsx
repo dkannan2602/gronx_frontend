@@ -28,22 +28,22 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
+          <nav className="hidden xl:flex items-center gap-5" aria-label="Primary">
             {NAV_LINKS.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
-                  key={link.href}
+                  key={link.label}
                   href={link.href}
-                  className={`text-sm font-semibold transition-colors relative py-1 ${
+                  className={`text-[13px] font-semibold whitespace-nowrap transition-colors relative py-1 ${
                     isActive
                       ? "text-teal-700"
-                      : "text-slate-600 hover:text-teal-700"
+                      : "text-black/75 hover:text-teal-700"
                   }`}
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-amber-500" />
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-teal-600" />
                   )}
                 </Link>
               );
@@ -51,21 +51,21 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-800 transition-colors"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-800 transition-colors"
             >
               Book a Consultation
-              <span className="inline-block w-2 h-2 rounded-full bg-amber-400" />
+              <span className="inline-block w-2 h-2 rounded-full bg-teal-300" />
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile / Tablet Menu Button */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-teal-800 hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-teal-600"
+            className="xl:hidden inline-flex items-center justify-center rounded-lg p-2 text-teal-800 hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-teal-600"
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
           >
@@ -78,20 +78,20 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile / Tablet Navigation Drawer */}
       {mobileOpen && (
-        <div className="md:hidden bg-white border-t border-teal-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+        <div className="xl:hidden bg-white border-t border-teal-100 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
-                key={link.href}
+                key={link.label}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
                 className={`block rounded-lg px-3 py-2.5 text-base font-semibold transition-colors ${
                   isActive
-                    ? "bg-teal-50 text-teal-800 border-l-4 border-amber-500"
-                    : "text-slate-700 hover:bg-teal-50/60 hover:text-teal-800"
+                    ? "bg-teal-50 text-teal-800 border-l-4 border-teal-600"
+                    : "text-black/80 hover:bg-teal-50/60 hover:text-teal-800"
                 }`}
               >
                 {link.label}

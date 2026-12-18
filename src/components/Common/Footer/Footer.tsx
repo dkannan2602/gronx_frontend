@@ -28,9 +28,9 @@ export default function Footer() {
               companies fix what&apos;s holding back sales and sustain long-term
               growth.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-3 py-1">
-              <span className="w-2 h-2 rounded-full bg-amber-500" />
-              <span className="text-xs font-semibold text-amber-800 tracking-wide">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200 px-3 py-1">
+              <span className="w-2 h-2 rounded-full bg-teal-600" />
+              <span className="text-xs font-semibold text-teal-800 tracking-wide">
                 {SITE_INFO.poweringLine}
               </span>
             </div>
@@ -80,7 +80,7 @@ export default function Footer() {
               Leadership Contact
             </h3>
             <div className="rounded-xl bg-teal-50/70 border border-teal-100 p-4 space-y-3">
-              <div className="border-l-2 border-amber-500 pl-3">
+              <div className="border-l-2 border-teal-600 pl-3">
                 <p className="text-sm font-bold text-teal-900 uppercase">
                   {SITE_INFO.contact.name}
                 </p>
@@ -93,14 +93,14 @@ export default function Footer() {
                   href={SITE_INFO.contact.phoneHref}
                   className="flex items-center gap-2 text-slate-700 hover:text-teal-800 transition-colors"
                 >
-                  <IconPhone className="w-4 h-4 text-amber-600 shrink-0" stroke={2} />
+                  <IconPhone className="w-4 h-4 text-teal-700 shrink-0" stroke={2} />
                   {SITE_INFO.contact.phone}
                 </a>
                 <a
                   href={SITE_INFO.contact.emailHref}
                   className="flex items-center gap-2 text-slate-700 hover:text-teal-800 transition-colors"
                 >
-                  <IconMail className="w-4 h-4 text-amber-600 shrink-0" stroke={2} />
+                  <IconMail className="w-4 h-4 text-teal-700 shrink-0" stroke={2} />
                   {SITE_INFO.contact.email}
                 </a>
               </div>
@@ -111,12 +111,12 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="bg-teal-900 text-teal-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-center md:text-left">
           <p className="text-teal-100/90">
             &copy; 2026 {SITE_INFO.brandName}. All rights reserved.
           </p>
-          <p className="font-semibold tracking-wider text-amber-400 uppercase">
-            {SITE_INFO.bottomBanner}
+          <p className="font-semibold tracking-wide text-teal-200">
+            {SITE_INFO.footerProofLine}
           </p>
         </div>
       </div>

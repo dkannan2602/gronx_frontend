@@ -8,16 +8,24 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { SITE_INFO, SIX_WAYS_SERVICES } from "@/data/gronxData";
+import { FAQ_ITEMS, SITE_INFO } from "@/data/gronxData";
 
 const INTEREST_OPTIONS = [
-  ...SIX_WAYS_SERVICES.map((s) => ({
-    value: s.title,
-    label: `${s.title} — ${s.subtitle}`,
-  })),
   {
-    value: "Route-to-Market / Vendor Matchmaking / Sales Planning",
-    label: "Route-to-Market / Vendor Matchmaking / Sales Planning",
+    value: "Entering Africa",
+    label: "Entering Africa — Market selection, partners & launch",
+  },
+  {
+    value: "Growing in Africa",
+    label: "Growing in Africa — Sales team, brand & route-to-market",
+  },
+  {
+    value: "Finding a partner",
+    label: "Finding a partner — Manufacturer / distributor matchmaking",
+  },
+  {
+    value: "Not sure",
+    label: "Not sure — Start with a Business Health Diagnostic",
   },
 ];
 
@@ -25,9 +33,10 @@ export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     company: "",
+    country: "",
     email: "",
-    phone: "",
-    service: SIX_WAYS_SERVICES[0].title,
+    whatsapp: "",
+    interest: INTEREST_OPTIONS[0].value,
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
@@ -39,27 +48,27 @@ export default function ContactSection() {
 
   return (
     <section className="bg-white py-12 sm:py-16 lg:py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12">
           {/* Left Column: Direct Leadership Info */}
           <div className="lg:col-span-5 space-y-6 sm:space-y-8">
             <div className="space-y-3 sm:space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-teal-800">
-                <span className="text-amber-500 font-black">&gt;</span> Contact Us
+                <span className="text-teal-600 font-black">&gt;</span> Free 30-Minute Discovery Call
               </div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Let&apos;s Power Your{" "}
-                <span className="text-teal-700">Healthcare Growth</span>
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-black tracking-tight">
+                Let&apos;s talk about{" "}
+                <span className="text-teal-700">growing your business.</span>
               </h1>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Reach out directly to discuss a Business Health Diagnostic,
-                sales team transformation, or ongoing growth retainer.
+              <p className="text-sm sm:text-base text-black/70 leading-relaxed">
+                Tell us about your company, your products and where you want to
+                grow. We reply within one working day.
               </p>
             </div>
 
             {/* Managing Director Card */}
             <div className="rounded-2xl bg-teal-900 text-white p-5 sm:p-7 space-y-5 shadow-md">
-              <div className="border-l-4 border-amber-400 pl-4">
+              <div className="border-l-4 border-teal-400 pl-4">
                 <p className="text-lg sm:text-xl font-extrabold uppercase tracking-wide">
                   {SITE_INFO.contact.name}
                 </p>
@@ -71,27 +80,27 @@ export default function ContactSection() {
               <div className="space-y-3 pt-2 border-t border-teal-800">
                 <a
                   href={SITE_INFO.contact.phoneHref}
-                  className="flex items-center gap-3 text-sm sm:text-base font-semibold text-white hover:text-amber-300 transition-colors"
+                  className="flex items-center gap-3 text-sm sm:text-base font-semibold text-white hover:text-teal-300 transition-colors"
                 >
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-teal-800 text-amber-400 shrink-0">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-teal-800 text-teal-300 shrink-0">
                     <IconPhone className="w-5 h-5" stroke={2} />
                   </span>
-                  {SITE_INFO.contact.phone}
+                  {SITE_INFO.contact.phone} (Phone / WhatsApp)
                 </a>
 
                 <a
                   href={SITE_INFO.contact.emailHref}
-                  className="flex items-center gap-3 text-sm sm:text-base font-semibold text-white hover:text-amber-300 transition-colors break-all sm:break-normal"
+                  className="flex items-center gap-3 text-sm sm:text-base font-semibold text-white hover:text-teal-300 transition-colors break-all sm:break-normal"
                 >
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-teal-800 text-amber-400 shrink-0">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-teal-800 text-teal-300 shrink-0">
                     <IconMail className="w-5 h-5" stroke={2} />
                   </span>
                   {SITE_INFO.contact.email}
                 </a>
               </div>
 
-              <div className="pt-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-amber-400">
-                {SITE_INFO.bottomBanner}
+              <div className="pt-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-teal-300">
+                {SITE_INFO.poweringLine}
               </div>
             </div>
           </div>
@@ -107,20 +116,20 @@ export default function ContactSection() {
                   <h2 className="text-2xl font-extrabold text-teal-900">
                     Thank You, {formData.name || "Partner"}!
                   </h2>
-                  <p className="text-sm sm:text-base text-slate-600 max-w-md mx-auto">
+                  <p className="text-sm sm:text-base text-black/75 max-w-md mx-auto">
                     Your inquiry regarding{" "}
                     <span className="font-semibold text-teal-800">
-                      {formData.service}
+                      {formData.interest}
                     </span>{" "}
-                    has been recorded. For immediate assistance, you can also
-                    email{" "}
+                    has been recorded. We reply within one working day. For
+                    immediate assistance, email{" "}
                     <a
                       href={SITE_INFO.contact.emailHref}
-                      className="font-semibold text-amber-700 underline"
+                      className="font-semibold text-teal-700 underline"
                     >
                       {SITE_INFO.contact.email}
                     </a>{" "}
-                    or call {SITE_INFO.contact.phone}.
+                    or message {SITE_INFO.contact.phone}.
                   </p>
                   <button
                     type="button"
@@ -129,9 +138,10 @@ export default function ContactSection() {
                       setFormData({
                         name: "",
                         company: "",
+                        country: "",
                         email: "",
-                        phone: "",
-                        service: SIX_WAYS_SERVICES[0].title,
+                        whatsapp: "",
+                        interest: INTEREST_OPTIONS[0].value,
                         message: "",
                       });
                     }}
@@ -144,10 +154,10 @@ export default function ContactSection() {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="border-b border-teal-100 pb-4">
                     <h2 className="text-xl font-extrabold text-teal-950">
-                      Request a Consultation
+                      Book Your Free 30-Minute Call
                     </h2>
-                    <p className="text-sm text-slate-600 mt-1">
-                      Tell us about your brand, team, or market goals.
+                    <p className="text-sm text-black/70 mt-1">
+                      Every engagement is covered by a confidentiality agreement.
                     </p>
                   </div>
 
@@ -157,7 +167,7 @@ export default function ContactSection() {
                         htmlFor="name"
                         className="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5"
                       >
-                        Full Name *
+                        Name *
                       </label>
                       <input
                         id="name"
@@ -168,7 +178,7 @@ export default function ContactSection() {
                           setFormData({ ...formData, name: e.target.value })
                         }
                         placeholder="Your name"
-                        className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                        className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-black focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
                       />
                     </div>
                     <div>
@@ -176,28 +186,48 @@ export default function ContactSection() {
                         htmlFor="company"
                         className="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5"
                       >
-                        Company / Organization
+                        Company *
                       </label>
                       <input
                         id="company"
                         type="text"
+                        required
                         value={formData.company}
                         onChange={(e) =>
                           setFormData({ ...formData, company: e.target.value })
                         }
-                        placeholder="Pharma or Healthcare Co."
-                        className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                        placeholder="Pharma, device or distributor co."
+                        className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-black focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label
+                        htmlFor="country"
+                        className="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5"
+                      >
+                        Country *
+                      </label>
+                      <input
+                        id="country"
+                        type="text"
+                        required
+                        value={formData.country}
+                        onChange={(e) =>
+                          setFormData({ ...formData, country: e.target.value })
+                        }
+                        placeholder="e.g. India, Kenya"
+                        className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-black focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                      />
+                    </div>
                     <div>
                       <label
                         htmlFor="email"
                         className="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5"
                       >
-                        Work Email *
+                        Email *
                       </label>
                       <input
                         id="email"
@@ -208,46 +238,46 @@ export default function ContactSection() {
                           setFormData({ ...formData, email: e.target.value })
                         }
                         placeholder="you@company.com"
-                        className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                        className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-black focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
                       />
                     </div>
                     <div>
                       <label
-                        htmlFor="phone"
+                        htmlFor="whatsapp"
                         className="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5"
                       >
-                        Phone Number
+                        WhatsApp Number
                       </label>
                       <input
-                        id="phone"
+                        id="whatsapp"
                         type="tel"
-                        value={formData.phone}
+                        value={formData.whatsapp}
                         onChange={(e) =>
-                          setFormData({ ...formData, phone: e.target.value })
+                          setFormData({ ...formData, whatsapp: e.target.value })
                         }
-                        placeholder="+91 ..."
-                        className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                        placeholder="+91 / +254 ..."
+                        className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-black focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
                       />
                     </div>
                   </div>
 
                   <div>
                     <label
-                      htmlFor="service"
+                      htmlFor="interest"
                       className="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5"
                     >
-                      Area of Interest
+                      I am interested in
                     </label>
                     <DropdownMenu>
                       <DropdownMenuTrigger
-                        id="service"
+                        id="interest"
                         type="button"
-                        className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-slate-900 flex items-center justify-between gap-3 text-left hover:border-teal-300 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20 cursor-pointer"
+                        className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-black flex items-center justify-between gap-3 text-left hover:border-teal-300 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20 cursor-pointer"
                       >
                         <span className="truncate">
                           {INTEREST_OPTIONS.find(
-                            (o) => o.value === formData.service
-                          )?.label ?? formData.service}
+                            (o) => o.value === formData.interest
+                          )?.label ?? formData.interest}
                         </span>
                         <IconChevronDown
                           className="w-4 h-4 text-teal-700 shrink-0"
@@ -256,26 +286,26 @@ export default function ContactSection() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent className="rounded-xl border border-teal-100 bg-white p-1.5 shadow-lg">
                         {INTEREST_OPTIONS.map((option) => {
-                          const isSelected = formData.service === option.value;
+                          const isSelected = formData.interest === option.value;
                           return (
                             <DropdownMenuItem
                               key={option.value}
                               onClick={() =>
                                 setFormData({
                                   ...formData,
-                                  service: option.value,
+                                  interest: option.value,
                                 })
                               }
                               className={`rounded-lg px-3 py-2 text-sm cursor-pointer flex items-center justify-between gap-2 ${
                                 isSelected
                                   ? "bg-teal-50 text-teal-900 font-semibold"
-                                  : "text-slate-700 focus:bg-teal-50/70 focus:text-teal-900"
+                                  : "text-black/80 focus:bg-teal-50/70 focus:text-teal-900"
                               }`}
                             >
                               <span className="truncate">{option.label}</span>
                               {isSelected && (
                                 <IconCheck
-                                  className="w-4 h-4 text-amber-600 shrink-0"
+                                  className="w-4 h-4 text-teal-700 shrink-0"
                                   stroke={2.5}
                                 />
                               )}
@@ -291,7 +321,7 @@ export default function ContactSection() {
                       htmlFor="message"
                       className="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5"
                     >
-                      How Can We Help? *
+                      Message *
                     </label>
                     <textarea
                       id="message"
@@ -301,8 +331,8 @@ export default function ContactSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      placeholder="Share your current growth goals or challenges..."
-                      className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                      placeholder="Tell us about your products, target African countries, or current growth goals..."
+                      className="w-full rounded-xl border border-teal-200 bg-white px-4 py-2.5 text-sm text-black focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
                     />
                   </div>
 
@@ -310,11 +340,39 @@ export default function ContactSection() {
                     type="submit"
                     className="w-full rounded-xl bg-teal-700 px-6 py-3.5 text-base font-bold text-white shadow-sm hover:bg-teal-800 transition-colors cursor-pointer"
                   >
-                    Submit Consultation Request
+                    Book my free 30-minute call
                   </button>
                 </form>
               )}
             </div>
+          </div>
+        </div>
+
+        {/* Frequently Asked Questions */}
+        <div className="border-t border-teal-100 pt-12 sm:pt-16 space-y-8">
+          <div className="max-w-2xl space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-teal-800">
+              <span className="text-teal-600 font-black">&gt;</span> Frequently Asked Questions
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-black">
+              Common Questions Before We Start
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            {FAQ_ITEMS.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-2xl bg-teal-50/40 border border-teal-100 p-5 sm:p-6 space-y-2"
+              >
+                <h3 className="text-base font-extrabold text-teal-950">
+                  {faq.question}
+                </h3>
+                <p className="text-sm text-black/75 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
